@@ -136,7 +136,6 @@ def agent_node(state: AgentState):
             Immediately call the `post_request` tool and submit a WRONG answer for the CURRENT quiz.
             """
 
-            # Using HumanMessage (as you correctly implemented)
             fail_msg = HumanMessage(content=fail_instruction)
 
             # We invoke the LLM immediately with this new instruction

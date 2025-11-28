@@ -66,13 +66,8 @@ def post_request(
 
         delay = time.time() - url_time.get(cur_url, time.time())
         print(delay)
-        next_url = data.get("url")
-        if not next_url:
-            return "Tasks completed"
-        if next_url not in url_time:
-            url_time[next_url] = time.time()
-
         correct = data.get("correct")
+        next_url = data.get("url")
         if not correct:
             cur_time = time.time()
             prev = url_time.get(next_url, time.time())
@@ -85,10 +80,15 @@ def post_request(
                 data = {"url": data.get("url", "")}
             else:  # Retry
                 os.environ["offset"] = str(url_time.get(next_url, time.time()))
-                print("Retrying..")
+                print("Retrying...")
                 data["url"] = cur_url
                 data["message"] = "Retry Again!"
-        print("Formatted: \n", json.dumps(data, indent=4), "\n")
+        else:
+            if not next_url:
+                return "Tasks completed"
+            if next_url not in url_time:
+                url_time[next_url] = time.time()
+
         forward_url = data.get("url", "")
         os.environ["url"] = forward_url
         if forward_url == next_url:
