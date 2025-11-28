@@ -2435,7 +2435,7 @@ wheels = [
 ]
 
 [[package]]
-name = "tdsproject2"
+name = "tds-p2"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [

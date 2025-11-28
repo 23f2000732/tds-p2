@@ -34,4 +34,5 @@ EXPOSE 7860
 
 # --- Run your FastAPI app ---
 # uvicorn must be in pyproject dependencies
+ENTRYPOINT ["/app/entrypoint.sh"]
 CMD ["uv", "run", "main.py"]
